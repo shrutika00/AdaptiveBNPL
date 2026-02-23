@@ -1,0 +1,7 @@
+flask==3.0.2
+flask-cors==4.0.0
+scikit-learn==1.4.2
+numpy==1.26.4
+pandas==2.2.2
+shap==0.45.1
+PyJWT==2.8.0

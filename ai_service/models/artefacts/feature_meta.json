@@ -1,0 +1,30 @@
+{
+  "clf_features": [
+    "age",
+    "monthly_income",
+    "monthly_debt",
+    "debt_to_income",
+    "late_payments",
+    "credit_history_yrs",
+    "num_open_accounts",
+    "employment_type",
+    "kyc_approved"
+  ],
+  "reg_features": [
+    "age",
+    "monthly_income",
+    "monthly_debt",
+    "debt_to_income",
+    "late_payments",
+    "credit_history_yrs",
+    "num_open_accounts",
+    "employment_type",
+    "kyc_approved"
+  ],
+  "anomaly_features": [
+    "avg_txn_amount",
+    "txn_frequency_30d",
+    "monthly_income",
+    "debt_to_income"
+  ]
+}

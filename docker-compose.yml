@@ -1,0 +1,63 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    container_name: bnpl_db
+    environment:
+      POSTGRES_DB: bnpl_db
+      POSTGRES_USER: bnpl_user
+      POSTGRES_PASSWORD: bnpl_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+    container_name: bnpl_backend
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    volumes:
+      - ./backend:/app
+    environment:
+      DJANGO_DEBUG: "1"
+      DJANGO_SECRET_KEY: "dev-secret-key-change-me"
+      POSTGRES_DB: bnpl_db
+      POSTGRES_USER: bnpl_user
+      POSTGRES_PASSWORD: bnpl_password
+      POSTGRES_HOST: db
+      POSTGRES_PORT: 5432
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+  ai_service:
+    build:
+      context: ./ai_service
+    container_name: bnpl_ai_service
+    volumes:
+      - ./ai_service:/app
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: bnpl_frontend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      VITE_BACKEND_URL: "http://localhost:8000"
+      VITE_AI_URL: "http://localhost:5000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+      - ai_service
+
+volumes:
+  postgres_data:
+
